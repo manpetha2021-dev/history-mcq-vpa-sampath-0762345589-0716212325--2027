@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ඉතිහාසය බහුවරණ ප්‍රශ්න පත්‍ර | වී.පී.ඒ් සම්පත්</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', 'Iskoola Pota', sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #090d1e 65%, #050814 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      overflow-x: hidden;
+    }
+
+    canvas#bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(99, 102, 241, 0.45);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(56, 189, 248, 0.12);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .title {
+      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+
+    .btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+
+    .game-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+      border: 2px solid var(--accent, #38bdf8);
+      border-radius: 18px;
+      padding: 16px 20px;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 14px var(--glow, rgba(56, 189, 248, 0.25));
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .game-btn:hover {
+      transform: translateY(-4px) scale(1.015);
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.9), rgba(30, 41, 59, 0.98));
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 22px var(--glow, rgba(56, 189, 248, 0.45));
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .btn-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-text {
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #f8fafc;
+    }
+
+    .play-pill {
+      flex-shrink: 0;
+      background: var(--accent, #38bdf8);
+      color: #060b19;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .wa-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .wa-link {
+      text-decoration: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .wa-link:hover {
+      transform: translateY(-2px);
+      background: #22c55e;
+    }
+
+    @media (max-width: 500px) {
+      .wrapper {
+        padding: 24px 16px;
+      }
+      .game-btn {
+        padding: 14px 14px;
+      }
+      .btn-text {
+        font-size: 0.96rem;
+      }
+      .play-pill {
+        padding: 7px 11px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <div class="wrapper">
+    <h1 class="title">🎮 ඉතිහාසය බහුවරණ ප්‍රශ්න පත්‍ර</h1>
+
+    <div class="btn-list">
+      <a
+        class="game-btn"
+        href="https://manpetha2021-dev.github.io/ol2027/"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="--accent: #38bdf8; --glow: rgba(56, 189, 248, 0.32);"
+      >
+        <div class="btn-left">
+          <span class="btn-icon">🏛️</span>
+          <span class="btn-text">2016 - 2026 ඉතිහාසය බහුවරණ ප්‍රශ්න පත්‍ර ආකෘතිය</span>
+        </div>
+        <span class="play-pill">▶ START</span>
+      </a>
+
+      <a
+        class="game-btn"
+        href="https://manpetha2021-dev.github.io/10-mcq-071621232-0762345589-asanka-sampath/"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="--accent: #4ade80; --glow: rgba(74, 222, 128, 0.32);"
+      >
+        <div class="btn-left">
+          <span class="btn-icon">📘</span>
+          <span class="btn-text">10 වසර ඉතිහාසය බහුවරණ</span>
+        </div>
+        <span class="play-pill">▶ START</span>
+      </a>
+
+      <a
+        class="game-btn"
+        href="https://manpetha2021-dev.github.io/new-2027--11-Mcq---0762345589-Asanka-Sampath-/"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="--accent: #c084fc; --glow: rgba(192, 132, 252, 0.32);"
+      >
+        <div class="btn-left">
+          <span class="btn-icon">⚔️</span>
+          <span class="btn-text">11 වසර ඉතිහාසය බහුවරණ</span>
+        </div>
+        <span class="play-pill">▶ START</span>
+      </a>
+
+      <a
+        class="game-btn"
+        href="https://manpetha2021-dev.github.io/2016-2025-0716212325-0762345589-asanka-sampath/"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="--accent: #fbbf24; --glow: rgba(251, 191, 36, 0.32);"
+      >
+        <div class="btn-left">
+          <span class="btn-icon">🌐</span>
+          <span class="btn-text">2016 - 2026 මාර්ගගත ආකෘතිය</span>
+        </div>
+        <span class="play-pill">▶ START</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      <div class="author">සැකසුම: වී.පී.ඒ් සම්පත්</div>
+      <div class="wa-row">
+        <a class="wa-link" href="https://wa.me/94716212325" target="_blank" rel="noopener noreferrer">
+          📲 WhatsApp: 0716212325
+        </a>
+        <a class="wa-link" href="https://wa.me/94762345589" target="_blank" rel="noopener noreferrer">
+          📲 WhatsApp: 0762345589
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Subtle game button click sound
+    let audioCtx = null;
+    function beep(freq = 540) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.3, audioCtx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.14);
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('.game-btn').forEach((btn, i) => {
+      btn.addEventListener('click', () => beep(500 + i * 70));
+    });
+
+    // Floating background stars
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+
+    function init() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      dots = Array.from({ length: 40 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.8,
+        dx: (Math.random() - 0.5) * 0.45,
+        dy: (Math.random() - 0.5) * 0.45
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.45)';
+      for (const d of dots) {
+        d.x = (d.x + d.dx + canvas.width) % canvas.width;
+        d.y = (d.y + d.dy + canvas.height) % canvas.height;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', init);
+    init();
+    draw();
+  </script>
+</body>
+</html>
